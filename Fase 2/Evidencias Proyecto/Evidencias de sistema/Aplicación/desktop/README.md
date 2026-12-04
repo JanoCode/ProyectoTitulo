@@ -228,6 +228,8 @@ uv run ruff format                   # formato del código
 
 Las pruebas no necesitan cámara, micrófono, modelo de voz, servidor ni pantalla: usan relojes, cámaras, micrófonos, manos y mouse falsos, y las ventanas se crean sin mostrarse. Cada prueba indica en su nombre el caso del Plan de pruebas que verifica, por ejemplo `test_cp_03_07_...`.
 
+Las pruebas de rendimiento de `tests/performance` usan los componentes reales, sin cámara ni micrófono: comprueban que la detección de la mano con MediaPipe procese al menos 15 cuadros por segundo (RNF-05), que un click se decida en 200 ms o menos a esa velocidad (RNF-06) y que Vosk reconozca más rápido que el tiempo real (RNF-07; se omite si el modelo de voz no está instalado).
+
 Los casos que requieren interacción real se prueban de forma manual con los scripts de `scripts/`:
 
 | Script | Casos |
