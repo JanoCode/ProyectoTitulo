@@ -114,3 +114,5 @@ uv run alembic check
 ```
 
 Las pruebas usan una base SQLite temporal y aislada. La verificación integrada adicional se realiza contra PostgreSQL dentro de Docker.
+
+`tests/test_rendimiento.py` mide los tiempos de respuesta de una sesión de uso típica (sesión, pausa, configuración y macros): el 95 % de las solicitudes debe responder en 1 s o menos (RNF-09). También comprueba que el listado de 100 macros siga siendo rápido.
